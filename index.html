@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Screen Share Test</title>
+
+<style>
+body{
+font-family:Arial;
+background:#111;
+color:white;
+text-align:center;
+}
+
+button{
+padding:12px 20px;
+font-size:18px;
+margin:20px;
+}
+
+video{
+width:90%;
+border:3px solid white;
+}
+</style>
+
+</head>
+
+<body>
+
+<h2>Screen Share Test</h2>
+
+<button onclick="start()">Start Screen Share</button>
+
+<br>
+
+<video id="screen" autoplay></video>
+
+<script>
+
+async function start(){
+
+try{
+
+let stream = await navigator.mediaDevices.getDisplayMedia({
+video:true
+});
+
+document.getElementById("screen").srcObject = stream;
+
+}catch(e){
+
+alert("Permission denied or error");
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
